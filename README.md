@@ -44,7 +44,7 @@
 | 输出 | **2608 维** = 88 个笔画槽（52 条墨线 + 36 个填色块）共 **1304 个矢量点** |
 | 损失 | 归一化笔画坐标上的 MSE（最终 ≈ 2.2e-5） |
 | 训练数据 | 6144 条程序化「忍者笔画语法」样本（`hayate/gen.py`） |
-| 训练 | 150 epochs × 24 batch（batch 256）= 3600 steps，AdamW + 余弦退火，约 95 秒 |
+| 训练 | 150 epochs × 24 batch（batch 256）= 3600 steps，AdamW + 余弦退火，Actions 实测 64 秒 |
 | 训练环境 | GitHub Actions `ubuntu-latest`（2 核 CPU，无 GPU）→ 见 `.github/workflows/train.yml` |
 | 渲染 | 纯 PIL：每个笔画槽加低频「手抖」噪声 + 纸张颗粒，输出 1024×1024 手绘感线稿 |
 
