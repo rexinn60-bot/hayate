@@ -34,8 +34,11 @@ def render_slots(slots, scale: int = 2, seed: int = 7, size: int = 512, jitter: 
 
     for i, s in enumerate(slots):
         raw = np.asarray(s["pts"], float)
-        if s["kind"] == "line" and float(np.ptp(raw, axis=0).max()) < 1.2:
-            continue  # collapsed stroke (e.g. hidden kunai) -> don't draw an ink dot
+        ext = float(np.ptp(raw, axis=0).max())
+        if ext < 3.5:  # collapsed stroke (hidden kunai / shuriken) -> skip
+            continue
+        if s["kind"] == "line" and ext < 5.0:  # tiny leftover -> no stray ink dot
+            continue
         pts = raw.copy()
         pts = pts + _smooth_noise(rng, len(pts), jitter)
         pts = pts * scale
