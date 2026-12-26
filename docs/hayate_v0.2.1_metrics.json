@@ -1,0 +1,27 @@
+{
+  "model": "Hayate v0.2.1",
+  "stage": "chunin",
+  "trained_at": "2026-12-26 17:42 UTC",
+  "params": 1282692,
+  "input_dim": 22,
+  "output_dim": 3332,
+  "slots": 122,
+  "shots": [
+    "hero",
+    "low_angle",
+    "close_up",
+    "high_angle",
+    "action_wide",
+    "moon_night"
+  ],
+  "frames_per_shot": 8,
+  "cam_jitter": 0.6,
+  "dataset": 8192,
+  "epochs": 240,
+  "batch": 256,
+  "steps": 7680,
+  "final_loss": 0.00010240564733976498,
+  "best_loss": 8.171104855136946e-05,
+  "wall_time_s": 198.1,
+  "torch": "2.4.1+cpu"
+}

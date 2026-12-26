@@ -1,0 +1,62 @@
+{
+  "model": "v0.2",
+  "frames": 48,
+  "shots": {
+    "hero": {
+      "rmse_px": 0.69,
+      "gt_frame_diff": 8.24,
+      "model_frame_diff": 8.1,
+      "continuity_ratio": 0.98,
+      "bbox_drift_px": 0.9,
+      "pass": true
+    },
+    "low_angle": {
+      "rmse_px": 2.1,
+      "gt_frame_diff": 10.28,
+      "model_frame_diff": 9.8,
+      "continuity_ratio": 0.95,
+      "bbox_drift_px": 7.2,
+      "pass": true
+    },
+    "close_up": {
+      "rmse_px": 1.52,
+      "gt_frame_diff": 18.9,
+      "model_frame_diff": 18.56,
+      "continuity_ratio": 0.98,
+      "bbox_drift_px": 1.2,
+      "pass": true
+    },
+    "high_angle": {
+      "rmse_px": 1.98,
+      "gt_frame_diff": 7.95,
+      "model_frame_diff": 7.98,
+      "continuity_ratio": 1.0,
+      "bbox_drift_px": 1.9,
+      "pass": true
+    },
+    "action_wide": {
+      "rmse_px": 1.8,
+      "gt_frame_diff": 8.7,
+      "model_frame_diff": 8.91,
+      "continuity_ratio": 1.02,
+      "bbox_drift_px": 6.6,
+      "pass": true
+    },
+    "moon_night": {
+      "rmse_px": 0.71,
+      "gt_frame_diff": 8.08,
+      "model_frame_diff": 8.47,
+      "continuity_ratio": 1.05,
+      "bbox_drift_px": 1.7,
+      "pass": true
+    }
+  },
+  "gates": {
+    "all_finite": true,
+    "max_rmse_px<=8": true,
+    "continuity_ratio_in_0.75..1.25": true,
+    "max_bbox_drift_px<=24": true,
+    "PASS": true
+  },
+  "failing_shots": []
+}
