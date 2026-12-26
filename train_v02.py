@@ -7,8 +7,9 @@ Trains the same tiny MLP architecture on the harder v0.2 grammar:
 Shots: hero, low_angle, close_up, high_angle, action_wide, moon_night
 8 frames per shot (t = k/7).
 
---cam-jitter P adds camera-space augmentation (random small perturbations of
-zoom / pan / roll / yaw / pitch / f) so the model generalises across views.
+--cam-jitter P adds camera-space augmentation: with probability P the camera
+amplitude (zoom/pan/roll/yaw/pitch/f) is perturbed by a triangular distribution
+reaching ~1.4-1.6x wider than the presets, so the model generalises across views.
 """
 
 from __future__ import annotations
@@ -77,13 +78,16 @@ def make_dataset(n: int, seed: int, workers: int, cam_jitter: float = 0.0, log=p
         ti = float(t[i])
         cam = cam_at(si, ti)
         if cam_jitter > 0 and rng.random() < cam_jitter:
+            # triangular perturbation in [-1, 1] (peak at 0): keeps the preset shots
+            # crisp while reaching 1.4x–1.6x wider camera space than the presets
+            tri = lambda: float(rng.random() + rng.random() - 1.0)
             cam = dict(
-                zoom=cam["zoom"] * (1.0 + rng.normal(0, 0.12)),
-                pan=(cam["pan"][0] + rng.normal(0, 8.0), cam["pan"][1] + rng.normal(0, 8.0)),
-                roll=cam["roll"] + rng.normal(0, 0.06),
-                yaw=cam["yaw"] + rng.normal(0, 0.08),
-                pitch=cam["pitch"] + rng.normal(0, 0.08),
-                f=cam["f"] * (1.0 + rng.normal(0, 0.12)),
+                zoom=cam["zoom"] * (1.0 + 0.42 * tri()),
+                pan=(cam["pan"][0] + 16.0 * tri(), cam["pan"][1] + 16.0 * tri()),
+                roll=cam["roll"] + 0.28 * tri(),
+                yaw=cam["yaw"] + 0.22 * tri(),
+                pitch=cam["pitch"] + 0.26 * tri(),
+                f=cam["f"] * (1.0 + 0.28 * tri()),
             )
         cams[i] = [cam["zoom"], cam["pan"][0], cam["pan"][1], cam["roll"], cam["yaw"], cam["pitch"], cam["f"]]
         C[i] = cond_vec(Z[i], ti, si, cam)

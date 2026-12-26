@@ -1,5 +1,8 @@
 name: Train Hayate v0.2
 
+# v0.2.1: same Chunin grammar + triangular camera-space augmentation (--cam-jitter 0.6)
+# to widen the camera limit beyond the preset shots.
+
 on:
   push:
     branches: [main]
@@ -36,27 +39,27 @@ jobs:
           pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
           pip install numpy==1.26.4 pillow==10.4.0
 
-      - name: Train Hayate v0.2 (Chunin)
+      - name: Train Hayate v0.2.1 (Chunin + camera augmentation)
         run: |
           python -c "import torch; print('torch', torch.__version__, 'threads', torch.get_num_threads())"
-          python train_v02.py --out out --tag v0.2
+          python train_v02.py --out out --tag v0.2.1 --cam-jitter 0.6
 
       - name: Stress test & animation-standard checks
-        run: python stress_v02.py --ckpt out/hayate_v0.2.pt --meta out/slot_template.json --out out --tag v0.2
+        run: python stress_v02.py --ckpt out/hayate_v0.2.1.pt --meta out/slot_template.json --out out --tag v0.2.1
 
       - name: Pack compact docs bundle
-        run: python pack_docs.py --out out --tag v0.2
+        run: python pack_docs.py --out out --tag v0.2.1
 
-      - name: Upload Hayate v0.2 results (full)
+      - name: Upload Hayate v0.2.1 results (full)
         uses: actions/upload-artifact@v4
         with:
-          name: hayate-v0.2-results
+          name: hayate-v0.2.1-results
           path: out/
           retention-days: 30
 
-      - name: Upload Hayate v0.2 docs bundle (compact)
+      - name: Upload Hayate v0.2.1 docs bundle (compact)
         uses: actions/upload-artifact@v4
         with:
-          name: hayate-v0.2-docs
+          name: hayate-v0.2.1-docs
           path: out_docs/
           retention-days: 30

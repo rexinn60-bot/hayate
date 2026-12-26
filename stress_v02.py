@@ -25,11 +25,11 @@ Z_STAR = np.array([0.42, 0.30, -0.35, 0.15, 0.55, 0.10, 0.20, 0.35], dtype=np.fl
 TS = [i / (N_FRAMES - 1) for i in range(N_FRAMES)]
 
 OOD = [
-    ("close_up x1.5  ·  zoom 3.4 · yaw 0.45 · roll 0.35", 2, 0.43,
+    ("close_up x1.5 · zoom 3.4 · yaw 0.45", 2, 0.43,
      dict(zoom=3.4, pan=(0, 96), roll=0.35, yaw=0.45, pitch=-0.08, f=3.4)),
-    ("low_angle x1.7  ·  pitch -0.60 · roll -0.32", 1, 0.43,
+    ("low_angle x1.7 · pitch -0.60 · roll -0.32", 1, 0.43,
      dict(zoom=1.22, pan=(0, -70), roll=-0.32, yaw=0.30, pitch=-0.60, f=1.2)),
-    ("action_wide x0.75  ·  zoom 0.55 · yaw 0.42 · roll 0.28", 4, 0.43,
+    ("action_wide x0.75 · zoom 0.55 · yaw 0.42", 4, 0.43,
      dict(zoom=0.55, pan=(-20, 26), roll=0.28, yaw=0.42, pitch=-0.08, f=1.1)),
 ]
 
