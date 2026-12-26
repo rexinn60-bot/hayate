@@ -4,7 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "hayate/**"
+      - "hayate/__init__.py"
+      - "hayate/gen.py"
+      - "hayate/model.py"
+      - "hayate/render.py"
       - "train.py"
       - "sample.py"
       - ".github/workflows/train.yml"
